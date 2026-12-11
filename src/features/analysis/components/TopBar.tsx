@@ -1,6 +1,7 @@
 // src/components/AnalysisTopBar.js
 import React from 'react';
 import PgnUploader from '../../pgn/components/PgnUploader';
+import ChessComImporter from '../../pgn/components/ChessComImporter';
 import FamousGameSelect from '../../pgn/components/FamousGameSelect'; 
 import Settings from '../../settings/components/Settings';
 import DarkThemeToggle from '../../settings/components/DarkThemeToggle';
@@ -23,6 +24,7 @@ const TopBar = ({ fen }: {fen : string}) => {
         <FenOverlayButton fen={fen}/>
         <FamousGameSelect />
         <PgnUploader/>
+        <ChessComImporter/>
         <DarkThemeToggle/>
         <Settings/>
       </div>

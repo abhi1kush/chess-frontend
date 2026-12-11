@@ -1,0 +1,156 @@
+/* Import from chess.com dialog. Reuses the .fen-overlay-* dialog look from topContainer.css. */
+
+.chesscom-import-box {
+  max-width: min(94vw, 34rem);
+}
+
+.chesscom-username-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.chesscom-username-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 116, 139, 0.45);
+  background: var(--background-color);
+  color: var(--text-color);
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+
+.chesscom-username-submit,
+.chesscom-refresh-button {
+  min-height: 2.75rem;
+}
+
+.chesscom-refresh-button {
+  min-width: 2.75rem;
+  font-size: 1.15rem;
+}
+
+.chesscom-list-area {
+  margin-top: 0.75rem;
+}
+
+.chesscom-game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chesscom-game-row {
+  width: 100%;
+  min-height: 3.25rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--background-color);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-left-width: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chesscom-game-row:hover:not(:disabled) {
+  background: var(--button-hover-color);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.chesscom-game-row:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.7);
+  outline-offset: 1px;
+}
+
+.chesscom-game-row:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Soft result colours: sage for wins, rose for losses, slate for draws. */
+.chesscom-game-row--win { border-left-color: #86b79a; }
+.chesscom-game-row--loss { border-left-color: #d49a9a; }
+.chesscom-game-row--draw { border-left-color: #a5b0c2; }
+
+.chesscom-game-side {
+  flex: 0 0 auto;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+  border: 1px solid rgba(100, 116, 139, 0.7);
+}
+
+.chesscom-game-side--white { background: #f8fafc; }
+.chesscom-game-side--black { background: #3b4351; }
+
+.chesscom-game-details {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.chesscom-game-opponent {
+  font-weight: 600;
+  font-size: 0.92rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chesscom-game-meta {
+  font-size: 0.76rem;
+  opacity: 0.72;
+}
+
+.chesscom-game-result {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.chesscom-game-row--win .chesscom-game-result { background: rgba(134, 183, 154, 0.3); color: #2f6347; }
+.chesscom-game-row--loss .chesscom-game-result { background: rgba(212, 154, 154, 0.3); color: #8a4545; }
+.chesscom-game-row--draw .chesscom-game-result { background: rgba(165, 176, 194, 0.3); color: #4b5668; }
+
+body.dark-theme .chesscom-game-row--win .chesscom-game-result { color: #a6d4b8; }
+body.dark-theme .chesscom-game-row--loss .chesscom-game-result { color: #e4b3b3; }
+body.dark-theme .chesscom-game-row--draw .chesscom-game-result { color: #c3cbd9; }
+
+@media (max-width: 640px) {
+  .chesscom-username-form {
+    flex-wrap: wrap;
+  }
+
+  .chesscom-username-input {
+    flex: 1 1 100%;
+  }
+
+  .chesscom-username-submit {
+    flex: 1 1 0;
+  }
+
+  .chesscom-game-list {
+    max-height: 55vh;
+  }
+}
